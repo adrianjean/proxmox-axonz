@@ -78,8 +78,16 @@ body.x-body > .x-plain.x-border-item, body.x-body > .x-plain.x-border-item .x-pl
   background: var(--ax-surface) !important;
   border-color: var(--ax-border) !important;
   border-bottom: 1px solid var(--ax-border) !important;
+  border-top-left-radius: var(--ax-radius);
+  border-top-right-radius: var(--ax-radius);
 }
-.x-panel-header-title-default, .x-panel-header-title-default > .x-title-text {
+/* Tiles: header bottom border + body top border = double line. Hide the body's
+   (colour only — keeps Ext's measured 1px so nothing shifts). */
+.x-panel-header-default.x-docked-top + .x-panel-bodyWrap > .x-panel-body-default,
+.x-panel-header-default.x-docked-top ~ .x-panel-bodyWrap > .x-panel-body-default {
+  border-top-color: transparent !important;
+}
+.x-panel-header-title-default,.x-panel-header-title-default > .x-title-text {
   color: var(--ax-text) !important; font-weight: 600 !important;
 }
 
