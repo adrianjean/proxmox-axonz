@@ -496,24 +496,26 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
   --ax-shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 0 0 1px rgba(15, 23, 42, .06);
   --ax-shadow-card: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 16px -4px rgba(15, 23, 42, .08);
   --ax-shadow-xl: 0 24px 48px -12px rgba(15, 23, 42, .25), 0 0 0 1px rgba(15, 23, 42, .05);
-  --ax-grid-line: rgba(15, 23, 42, .045);
-  --ax-grid: linear-gradient(var(--ax-grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
-             linear-gradient(90deg, var(--ax-grid-line) 1px, transparent 1px) 0 0 / 24px 24px;
+  --ax-tile-gap: 10px; /* padding around each Summary tile = half the gap between cards */
 }
 
-/* Grid paper behind the content pane: shows in the gaps between Summary tiles */
-.ax-soft .ax-config > .x-panel-bodyWrap > .x-panel-body { background: var(--ax-grid), var(--ax-bg) !important; }
-/* …so wrappers that hold tiles go transparent (forms and grids keep their white) */
+/* Content pane behind the Summary tiles: slate-50, so white cards stand out.
+   Wrappers that hold tiles go transparent (forms and grids keep their white). */
+.ax-soft .ax-config > .x-panel-bodyWrap > .x-panel-body { background: var(--ax-bg) !important; }
 .ax-soft .ax-config :is(.x-panel-body-default, .x-container-default):has(.x-panel-default > .x-panel-header-default) {
   background: transparent !important;
 }
 
-/* Tiles: floating cards */
+/* Tiles: floating cards. The tile's padding (Proxmox: 5px) is the gap; Soft widens it
+   (axonz.js re-runs the layout when Soft is switched). The shadow is a drop-shadow, so it
+   follows the visible header + body and not the transparent padding. */
+/* Most tiles have a fixed height: axonz.js adds the extra padding to it, so content isn't clipped */
+.ax-soft .x-column.x-panel-default:has(> .x-panel-header-default) { padding: var(--ax-tile-gap) !important; }
 .ax-soft .x-panel-default:has(> .x-panel-header-default) {
-  border-radius: var(--ax-radius-card); box-shadow: var(--ax-shadow-card); overflow: hidden;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .05)) drop-shadow(0 6px 10px rgba(15, 23, 42, .06));
 }
 .ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-header-default { border-radius: var(--ax-radius-card) var(--ax-radius-card) 0 0; }
-.ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-bodyWrap > .x-panel-body-default { border-radius: 0 0 var(--ax-radius-card) var(--ax-radius-card); }
+.ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-bodyWrap > .x-panel-body-default { border-radius: 0 0 var(--ax-radius-card) var(--ax-radius-card); overflow: hidden; }
 .ax-soft .x-panel-default:has(> .x-panel-header-default) > :is(.x-panel-header-default, .x-panel-bodyWrap > .x-panel-body-default) { border-color: transparent !important; }
 
 /* Buttons: pills. Secondary = white + hairline ring; primary = glossy accent gradient */
@@ -540,8 +542,21 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .ax-soft .x-tip { border-radius: 10px; }
 
 /* Checkboxes keep a small radius (8px would turn a 15px box into a circle) */
-.ax-soft :is(.x-form-checkbox-default, .x-tree-checkbox, .x-menu-item-checkbox,
+.ax-soft :is(.x-tree-checkbox, .x-menu-item-checkbox,
   .x-grid-checkcolumn::after, .x-column-header-checkbox .x-column-header-checkbox::after) { border-radius: 5px; }
+
+/* Form checkboxes → toggle switches (grid, tree and menu checkboxes stay boxes) */
+.ax-soft .x-form-checkbox-default {
+  width: 26px; height: 15px; border: 0; border-radius: 999px;
+  background: var(--ax-border-2) !important; transition: background-color .15s;
+}
+.ax-soft .x-form-checkbox-default::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .25); transition: transform .15s;
+}
+.ax-soft .x-form-cb-checked .x-form-checkbox-default { background: var(--ax-accent) !important; }
+.ax-soft .x-form-cb-checked .x-form-checkbox-default::before { transform: translateX(11px); }
+.ax-soft .x-form-checkbox-default ~ .x-form-cb-label-after { padding-left: 34px !important; }
 
 /* Section nav + resource tree: rounded selection */
 .ax-soft .x-treelist-pve-nav .x-treelist-row { border-radius: 10px; }
