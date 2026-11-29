@@ -86,6 +86,8 @@ body.x-body > .x-plain.x-border-item, body.x-body > .x-plain.x-border-item .x-pl
 .x-panel-header-default.x-docked-top + .x-panel-bodyWrap > .x-panel-body-default,
 .x-panel-header-default.x-docked-top ~ .x-panel-bodyWrap > .x-panel-body-default {
   border-top-color: transparent !important;
+  border-bottom-left-radius: var(--ax-radius);
+  border-bottom-right-radius: var(--ax-radius);
 }
 .x-panel-header-title-default,.x-panel-header-title-default > .x-title-text {
   color: var(--ax-text) !important; font-weight: 600 !important;
