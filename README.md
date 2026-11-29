@@ -2,11 +2,13 @@
 
 A cleaner, Tailwind-inspired theme for the Proxmox VE web UI: slate greys, an indigo accent, Inter for text and JetBrains Mono for values and charts.
 
-![Proxmox VE with the Axonz theme](docs/screenshot.png)
-
 It's one CSS file plus a small JS file, loaded on top of Proxmox's own theme. Nothing in Proxmox is replaced.
 
-Tested on Proxmox VE 9.3.
+Tested on Proxmox VE 9.3.1
+
+![Proxmox VE with the Axonz theme](docs/screenshot.png)
+
+
 
 ## Install
 
