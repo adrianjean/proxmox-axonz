@@ -180,6 +180,7 @@
       override: 'PVE.panel.Config',
       initComponent: function () {
         this.callParent(arguments);
+        this.addCls('ax-config'); // rounded corners in axonz.css
         const extra = parseInt(getComputedStyle(root)
           .getPropertyValue('--ax-subheader-extra'), 10) || 0;
         const tb = this.down('#toolbar');
