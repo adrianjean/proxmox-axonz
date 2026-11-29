@@ -227,6 +227,8 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
   --ax-chart-3: #f59e0b;  /* amber-500 */
   --ax-chart-4: #ec4899;  /* pink-500 */
   --ax-chart-5: #0ea5e9;  /* sky-500 */
+  --ax-chart-label-size: 11px; /* axis numbers + dates, mono (tile values are 12px) */
+  --ax-chart-title-size: 11px; /* axis titles: %, Bytes, Load average */
   --pwt-panel-background: var(--ax-surface);
   --pwt-text-color: var(--ax-muted);
   --pwt-chart-primary: var(--ax-border-2);
@@ -237,6 +239,7 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
   --pwt-gauge-crit: #ef4444;
 }
 .x-legend-container, .x-legend-horizontal .x-legend-item { background: var(--ax-surface) !important; color: var(--ax-text-2) !important; }
+.x-legend-item { font-family: var(--ax-mono) !important; font-size: var(--ax-chart-label-size) !important; }
 .x-legend-container { border-color: var(--ax-border) !important; border-radius: var(--ax-radius); }
 
 /* ---------- Tabs ---------- */

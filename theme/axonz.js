@@ -36,6 +36,29 @@
       if (c) this.colors = c;
       this.callParent(arguments);
       if (c) this.getSeries().forEach((s, i) => s.setColors([c[i % c.length]]));
+      this.axonzFonts();
+    },
+
+    // Axis labels/titles are drawn on canvas: CSS can't reach them.
+    // Font + sizes come from axonz.css (--ax-mono, --ax-chart-label-size, --ax-chart-title-size).
+    axonzFonts: function () {
+      const me = this;
+      const s = getComputedStyle(document.documentElement);
+      const mono = s.getPropertyValue('--ax-mono').trim();
+      if (!mono) return;
+      const label = s.getPropertyValue('--ax-chart-label-size').trim() || '11px';
+      const title = s.getPropertyValue('--ax-chart-title-size').trim() || '12px';
+      const axes = me.getAxes();
+      for (let i = 0; i < axes.length; i++) { // Ext adds a 'map' key to this array: no .map/.forEach
+        axes[i].setLabel({ font: `400 ${label} ${mono}` });
+        axes[i].setTitle({ font: `400 ${title} ${mono}` });
+      }
+      // Canvas text doesn't re-render when a web font arrives: redraw once it has.
+      if (document.fonts) {
+        document.fonts.load(`${label} ${mono.split(',')[0]}`).then(() => {
+          if (!me.destroyed) me.redraw();
+        });
+      }
     },
   });
 })();
