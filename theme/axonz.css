@@ -291,6 +291,15 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 }
 /* Glyph tools (notes edit, info …) are Font Awesome, coloured Crisp #157fcc */
 .x-tool-tool-el:not(.x-tool-img) { color: var(--ax-accent) !important; }
+/* Crisp dims every tool to .8 */
+.x-tool-tool-el { opacity: 1 !important; }
+
+/* Sprite tools swapped for Font Awesome 4.7 glyphs (Proxmox ships FA 4.7) */
+.x-tool-img.x-tool-collapse-right {
+  background-image: none !important; filter: none;
+  font: 14px/16px FontAwesome; text-align: center; color: var(--ax-accent);
+}
+.x-tool-collapse-right::before { content: "\f054"; } /* chevron-right */
 /* Proxmox's own #3892d4 */
 .info-blue, .pve-ceph-status-busy,
 .x-tree-icon-custom.ha-maintenance:after, .x-grid-icon-custom.ha-maintenance:after { color: var(--ax-accent) !important; }
