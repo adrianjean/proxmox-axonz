@@ -53,7 +53,8 @@
 .x-boundlist-item, .x-menu-item-text, .x-window-header-title, .x-toolbar-text {
   font-family: var(--ax-font) !important;
 }
-.x-viewport, .x-viewport > .x-body, body.x-body { background: var(--ax-bg) !important; }
+/* App frame: the 5px gaps Ext leaves around every region show this, so match the header */
+.x-viewport, .x-viewport > .x-body, body.x-body { background: var(--ax-header-bg) !important; }
 .x-panel-body-default, .x-plain-body-default, .x-container-default, .x-grid-view, .x-grid-body {
   background-color: var(--ax-surface);
   border-color: var(--ax-border) !important;
