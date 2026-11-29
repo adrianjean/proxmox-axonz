@@ -64,6 +64,30 @@
 
   const saved = () => [load(KEY), load(CHARTS_KEY) === 'fixed'];
   applyAccent(...saved());
+
+  // ---------- Style: Classic / Rounded Tiles (beta, per browser; internally "soft") ----------
+  // Soft = html.ax-soft; everything it changes is radius, shadow, gradient, background (axonz.css).
+  const STYLE_KEY = 'axonz-style';
+  function applyStyle(soft) {
+    root.classList.toggle('ax-soft', !!soft);
+    if (typeof Ext === 'undefined' || !Ext.ComponentQuery) return;
+    recolourCharts();
+    // Soft widens the tile padding (CSS): grow fixed-height tiles to match, then re-run layout
+    Ext.ComponentQuery.query('panel').forEach((p) => {
+      if (!p.axBase) return;
+      const extra = tileExtra();
+      if (p.axBase.minHeight !== undefined) p.setMinHeight(p.axBase.minHeight + extra);
+      if (p.axBase.height !== undefined) p.setHeight(p.axBase.height + extra);
+    });
+    Ext.ComponentQuery.query('viewport').forEach((v) => v.updateLayout());
+  }
+  // Extra tile height in Soft: Proxmox pads tiles 5px; Soft pads them --ax-tile-gap (both sides)
+  function tileExtra() {
+    if (!root.classList.contains('ax-soft')) return 0;
+    const gap = parseInt(getComputedStyle(root).getPropertyValue('--ax-tile-gap'), 10) || 5;
+    return 2 * (gap - 5);
+  }
+  applyStyle(load(STYLE_KEY) === 'soft');
   document.addEventListener('DOMContentLoaded', updateSpriteFilter);
 
   if (typeof Ext === 'undefined') return;
@@ -167,9 +191,33 @@
           text: 'Accent Colour',
           handler: () => Ext.create('Axonz.AccentWindow').show(),
         });
+        menu.insert(theme < 0 ? menu.items.length : theme + 2, {
+          xtype: 'menucheckitem',
+          text: 'Rounded Tiles (beta)',
+          checked: load(STYLE_KEY) === 'soft',
+          checkHandler: (item, on) => { save(STYLE_KEY, on ? 'soft' : null); applyStyle(on); },
+        });
       },
     });
   }
+
+  // Summary tiles (headed panels in a column layout, fixed height): remember the height,
+  // add the Soft padding to it
+  Ext.define('Axonz.override.Panel', {
+    override: 'Ext.panel.Panel',
+    // beforeRender, not initComponent: some tiles (node status) get their column defaults when added
+    beforeRender: function () {
+      this.callParent(arguments);
+      if (this.columnWidth === undefined || this.axBase) return;
+      // Fixed height and/or minHeight (node status has both)
+      const base = {};
+      ['height', 'minHeight'].forEach((k) => { if (typeof this[k] === 'number') base[k] = this[k]; });
+      if (!Object.keys(base).length) return;
+      this.axBase = base;
+      const extra = tileExtra();
+      Object.keys(base).forEach((k) => { this[k] = base[k] + extra; });
+    },
+  });
 
   // ---------- Sub-header height ----------
   // Sub-header toolbar ("Node 'pve1'" + actions) has a hard-coded height: 36 in
@@ -194,6 +242,11 @@
   // series, so set the chart's colour list from --ax-chart-1..5.
   if (!Ext.ClassManager.get('Proxmox.widget.RRDChart')) return;
 
+  function hexRgb(hex) {
+    if (!validHex(hex)) return null;
+    return [1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16)).join(',');
+  }
+
   function palette() {
     const s = getComputedStyle(root);
     const c = [1, 2, 3, 4, 5]
@@ -217,7 +270,25 @@
       const c = palette();
       if (!c) return;
       this.colors = c;
-      this.getSeries().forEach((s, i) => s.setColors([c[i % c.length]]));
+      const soft = root.classList.contains('ax-soft');
+      this.getSeries().forEach((s, i) => {
+        const col = c[i % c.length];
+        s.setColors([col]);
+        const rgb = hexRgb(col);
+        if (soft && rgb) {
+          // Soft: solid line, fill fades from the line down to the baseline
+          s.setStyle({
+            opacity: 1, lineWidth: 1.5, strokeStyle: col,
+            fillStyle: {
+              type: 'linear', degrees: 90,
+              stops: [{ offset: 0, color: `rgba(${rgb},0.04)` }, { offset: 1, color: `rgba(${rgb},0.5)` }],
+            },
+          });
+        } else {
+          // Classic: Proxmox's own look (flat fill at .6, darker line)
+          s.setStyle({ opacity: 0.6, fillStyle: col, strokeStyle: Ext.util.Color.fromString(col).createDarker(0.2).toString() });
+        }
+      });
     },
 
     // Axis labels/titles are drawn on canvas: CSS can't reach them.

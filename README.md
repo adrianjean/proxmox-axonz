@@ -21,6 +21,10 @@ Tested on Proxmox VE 9.3.1
 Pick from trendy indigo, or on-brand Orange, or choose your own colour and match the charts while you are at it!
 <img width="389" height="254" alt="Screenshot 2026-11-29 at 2 20 50 PM" src="https://github.com/user-attachments/assets/9924e890-4083-4db2-b3ed-7617e775ab9d" />
 
+### Beta: Rounded Tiles
+A softer look: the Summary tiles become floating cards with rounded corners and more space between them, plus pill buttons, gradient chart fills and toggle switches. Turn it on in the user menu (top right) → **Rounded Tiles (beta)**; saved per browser.
+
+![Proxmox VE with the Axonz theme and Rounded Tiles](docs/screenshot-rounded-tiles.png)
 
 ## Install
 
@@ -56,6 +60,7 @@ Proxmox updates overwrite the page template; an apt hook puts the theme back aft
 ## Customise
 
 - Accent colour: user menu (top right) → **Accent Colour**. Pick a preset or any colour; saved per browser. Untick *Charts follow accent* for the fixed chart palette.
+- Rounded Tiles (beta): user menu → **Rounded Tiles (beta)**. Its settings (`--ax-radius-card`, `--ax-tile-gap`, …) are in the Beta block at the end of `theme/axonz.css`.
 - Colours, radius, fonts and sizes are CSS variables at the top of `theme/axonz.css`. `--ax-accent` there is the default accent.
 - Chart line colours are `--ax-chart-1` … `--ax-chart-5` (the first follows the accent unless unticked).
 - After editing, run `./install.sh` (or `./deploy.sh <host>`) again.
