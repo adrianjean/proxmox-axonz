@@ -12,6 +12,22 @@
     return c.length ? c : null;
   }
 
+  // Sub-header toolbar ("Node 'pve1'" + actions) has a hard-coded height: 36 in
+  // PVE.panel.Config, so CSS padding squeezes it instead of growing it.
+  // Add --ax-subheader-extra (px, from axonz.css) to that height.
+  if (Ext.ClassManager.get('PVE.panel.Config')) {
+    Ext.define('Axonz.override.PanelConfig', {
+      override: 'PVE.panel.Config',
+      initComponent: function () {
+        this.callParent(arguments);
+        const extra = parseInt(getComputedStyle(document.documentElement)
+          .getPropertyValue('--ax-subheader-extra'), 10) || 0;
+        const tb = this.down('#toolbar');
+        if (tb && extra) tb.height = (tb.height || 36) + extra;
+      },
+    });
+  }
+
   Ext.define('Axonz.override.RRDChart', {
     override: 'Proxmox.widget.RRDChart',
 

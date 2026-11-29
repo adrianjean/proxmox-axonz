@@ -66,7 +66,7 @@ body.x-body > .x-plain.x-border-item .x-plain-body-default {
   background: var(--ax-header-bg) !important;
 }
 body.x-body > .x-plain.x-border-item > .x-plain-bodyWrap > .x-plain-body { padding: 20px 0 !important; }
-body.x-body > .x-plain.x-border-item { box-shadow: inset 0 -1px 0 var(--ax-border); }
+body.x-body > .x-plain.x-border-item, body.x-body > .x-plain.x-border-item .x-plain-body { border: 0 !important; box-shadow: none !important; }
 #versioninfo, #versioninfo * { color: var(--ax-muted) !important; }
 
 /* ---------- Splitters: hairlines instead of grey bars ---------- */
@@ -299,6 +299,7 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .x-toolbar-default.x-docked-top:has(.x-panel-header-text-default) {
   background: var(--ax-nav-bg) !important;
   border: 0 !important;
-  padding-bottom: 10px !important;
+  padding-bottom: calc(6px + var(--ax-subheader-extra)) !important; /* Crisp's 6px + extra */
 }
+:root { --ax-subheader-extra: 5px; } /* axonz.js adds this to the toolbar's fixed 36px height */
 .x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 600; }
