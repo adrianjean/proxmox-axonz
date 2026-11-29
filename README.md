@@ -1,25 +1,67 @@
 # proxmox-axonz
 
-CSS layer for the Proxmox VE web UI. It loads last, on top of whichever built-in theme is picked (Crisp or Proxmox Dark).
+A cleaner, Tailwind-inspired theme for the Proxmox VE web UI: slate greys, an indigo accent, Inter for text and JetBrains Mono for values and charts.
 
-## Edit loop
+![Proxmox VE with the Axonz theme](docs/screenshot.png)
 
-1. Edit `theme/axonz.css`. Chart series colours are the `--ax-chart-*` variables; `theme/axonz.js` applies them (CSS can't reach canvas charts).
-2. `./deploy.sh` (pve3 by default; `./deploy.sh pve1.local` for another node).
-3. Hard refresh https://pve3.local:8006 (⌘⇧R). No pveproxy restart needed.
+It's one CSS file plus a small JS file, loaded on top of Proxmox's own theme. Nothing in Proxmox is replaced.
 
-Only change colour, border, radius, shadow and font family. ExtJS measures layout in JS, so padding, font size or line-height changes break alignment.
+Tested on Proxmox VE 9.3.
 
-## Remove
+## Install
 
-`./deploy.sh pve3.local remove`
+On the node, as root:
 
-## How it works on the node
+```sh
+curl -L https://github.com/adrianjean/proxmox-axonz/archive/refs/heads/main.tar.gz | tar xz
+cd proxmox-axonz-main
+./install.sh
+```
 
-- `/usr/local/share/axonz-theme/axonz.css`: the source copy, which upgrades leave alone.
-- `/usr/share/pve-manager/css/axonz.css` + `js/axonz.js`: served as `/pve2/css/axonz.css` + `/pve2/js/axonz.js`.
-- `/usr/share/pve-manager/index.html.tpl`: gets a `<link>` + `<script>` line tagged `<!-- axonz-theme -->` before `</head>`.
-- `/etc/apt/apt.conf.d/99axonz-theme`: re-injects the line after every apt run, because a `pve-manager` upgrade overwrites the template.
-- `/usr/local/sbin/axonz-theme install|inject|remove`: does the work.
+Then hard refresh the browser (⌘⇧R / Ctrl+Shift+R). No restart needed.
 
-The mobile UI (`/?mobile=1`) is not themed.
+In a cluster, every node serves its own UI, so install on each one.
+
+From your own machine instead (needs root SSH to the node):
+
+```sh
+git clone https://github.com/adrianjean/proxmox-axonz.git
+cd proxmox-axonz
+./deploy.sh pve1.example.lan
+```
+
+Proxmox updates overwrite the page template; an apt hook puts the theme back after every `apt upgrade`.
+
+## Uninstall
+
+```sh
+./install.sh remove            # on the node
+./deploy.sh <host> remove      # or from your machine
+```
+
+## Customise
+
+- Colours, radius, fonts and sizes are CSS variables at the top of `theme/axonz.css`.
+- Chart line colours are `--ax-chart-1` … `--ax-chart-5`.
+- After editing, run `./install.sh` (or `./deploy.sh <host>`) again.
+- Safe to change: colour, border, radius, shadow, font. Padding, font size and line height can break the layout, because ExtJS measures it in JavaScript.
+
+## Notes
+
+- Fonts load from Google Fonts, so the browser needs internet access. Without it, the UI falls back to system fonts.
+- Light theme is the tested one. Dark (Proxmox's "Dark" color theme) has values but hasn't been checked closely.
+- The mobile UI (`/?mobile=1`) isn't themed.
+
+## What it changes on the node
+
+| File | Purpose |
+|---|---|
+| `/usr/local/share/axonz-theme/` | the theme files |
+| `/usr/share/pve-manager/css/axonz.css`, `js/axonz.js` | served copies |
+| `/usr/share/pve-manager/index.html.tpl` | two lines tagged `<!-- axonz-theme -->` |
+| `/etc/apt/apt.conf.d/99axonz-theme` | re-applies after upgrades |
+| `/usr/local/sbin/axonz-theme` | `install` / `inject` / `remove` |
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Free to use and modify for non-commercial purposes; keep the `Required Notice` line (credit) with any copy.
