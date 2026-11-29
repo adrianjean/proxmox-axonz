@@ -331,4 +331,4 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
   padding-bottom: calc(6px + var(--ax-subheader-extra)) !important; /* Crisp's 6px + extra */
 }
 :root { --ax-subheader-extra: 5px; } /* axonz.js adds this to the toolbar's fixed 36px height */
-.x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 600; }
+.x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 24px !important; }
