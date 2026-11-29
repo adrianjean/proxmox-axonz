@@ -295,12 +295,13 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 .x-tool-tool-el { opacity: 1 !important; background-color: transparent !important; }
 
 /* Sprite tools swapped for Font Awesome 4.7 glyphs (Proxmox ships FA 4.7) */
-.x-tool-img:is(.x-tool-collapse-right, .x-tool-expand-left, .x-tool-minus) {
+.x-tool-img:is(.x-tool-collapse-right, .x-tool-expand-left, .x-tool-expand-top, .x-tool-minus) {
   background-image: none !important; filter: none;
   font: 14px/16px FontAwesome; text-align: center; color: var(--ax-accent);
 }
 .x-tool-collapse-right::before { content: "\f054"; } /* chevron-right */
 .x-tool-expand-left::before    { content: "\f053"; } /* chevron-left */
+.x-tool-expand-top::before     { content: "\f077"; } /* chevron-up */
 .x-tool-minus::before          { content: "\f056"; } /* minus-circle */
 /* Disabled tools (chart zoom-reset until you zoom): ExtJS masks them; muted colour instead */
 .x-tool .x-mask { display: none !important; }
