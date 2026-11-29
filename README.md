@@ -1,4 +1,4 @@
-# proxmox-axonz
+# Promox Axonz Theme
 
 A cleaner, Tailwind-inspired theme for the Proxmox VE web UI: slate greys, an indigo accent, Inter for text and JetBrains Mono for values and charts.
 
