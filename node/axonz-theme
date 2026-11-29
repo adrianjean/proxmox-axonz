@@ -1,0 +1,36 @@
+#!/bin/bash
+# Installs / removes the Axonz CSS layer on a Proxmox VE node.
+#   axonz-theme install   copy CSS (from /usr/local/share/axonz-theme), inject <link>, add apt hook
+#   axonz-theme inject    re-inject <link> only (run by the apt hook after upgrades)
+#   axonz-theme remove    undo everything
+set -euo pipefail
+
+SRC=/usr/local/share/axonz-theme/axonz.css
+DST=/usr/share/pve-manager/css/axonz.css          # served as /pve2/css/axonz.css
+TPL=/usr/share/pve-manager/index.html.tpl
+HOOK=/etc/apt/apt.conf.d/99axonz-theme
+MARK='<!-- axonz-theme -->'
+
+strip() { sed -i "\#${MARK}#d" "$TPL"; }
+
+inject() {
+  [ -f "$SRC" ] || { echo "missing $SRC" >&2; exit 1; }
+  install -m 644 "$SRC" "$DST"     # upgrades may not remove it, but re-copy anyway
+  strip
+  local v; v=$(stat -c %Y "$DST")
+  # load last in <head>, after Proxmox's own theme, so our rules win
+  sed -i "\#</head>#i\\    <link rel=\"stylesheet\" type=\"text/css\" href=\"/pve2/css/axonz.css?v=${v}\" /> ${MARK}" "$TPL"
+  grep -q "$MARK" "$TPL" || { echo "inject failed" >&2; exit 1; }
+}
+
+case "${1:-}" in
+  install)
+    inject
+    echo 'DPkg::Post-Invoke { "[ -x /usr/local/sbin/axonz-theme ] && /usr/local/sbin/axonz-theme inject || true"; };' > "$HOOK"
+    ;;
+  inject) inject ;;
+  remove)
+    strip; rm -f "$DST" "$HOOK"
+    ;;
+  *) echo "usage: $0 install|inject|remove" >&2; exit 2 ;;
+esac

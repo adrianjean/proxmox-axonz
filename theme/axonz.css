@@ -1,0 +1,35 @@
+/* Axonz layer for the Proxmox VE UI. Loads last, on top of Crisp (light) or Proxmox Dark.
+   Safe to change: colour, border, radius, shadow, font family.
+   Risky: padding, line-height, font-size, widths — ExtJS measures layout in JS. */
+
+:root {
+  --ax-accent: #1a63e8;
+  --ax-accent-soft: rgba(26, 99, 232, 0.12);
+  --ax-radius: 6px;
+  --ax-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Font — same metrics class as Crisp's default, so text still fits */
+.x-body, .x-panel-header-title, .x-btn-inner, .x-grid-cell-inner,
+.x-tree-node-text, .x-tab-inner, .x-form-field, .x-boundlist-item {
+  font-family: var(--ax-font) !important;
+}
+
+/* Accent: selection in the resource tree + grids */
+.x-grid-item-selected, .x-grid-item-focused.x-grid-item-selected {
+  background-color: var(--ax-accent-soft) !important;
+}
+.x-grid-item-selected .x-grid-cell { border-left: 0; }
+.x-tree-view .x-grid-item-selected .x-tree-node-text { color: var(--ax-accent) !important; font-weight: 600; }
+
+/* Accent: panel headers + active tab */
+.x-panel-header-default { border-bottom: 2px solid var(--ax-accent) !important; }
+.x-tab-default.x-tab-active .x-tab-inner-default { color: var(--ax-accent) !important; }
+.x-tab-bar-strip-default { background-color: var(--ax-accent) !important; border-color: var(--ax-accent) !important; }
+
+/* Buttons + inputs: rounded corners (no size change) */
+.x-btn-default-small, .x-btn-default-toolbar-small { border-radius: var(--ax-radius) !important; }
+.x-form-trigger-wrap-default { border-radius: var(--ax-radius); overflow: hidden; }
+
+/* Window chrome */
+.x-window-default { border-radius: var(--ax-radius) !important; box-shadow: 0 12px 40px rgba(0,0,0,.25) !important; }
