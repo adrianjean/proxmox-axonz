@@ -292,7 +292,7 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 /* Glyph tools (notes edit, info …) are Font Awesome, coloured Crisp #157fcc */
 .x-tool-tool-el:not(.x-tool-img) { color: var(--ax-accent) !important; }
 /* Crisp dims every tool to .8 */
-.x-tool-tool-el { opacity: 1 !important; }
+.x-tool-tool-el { opacity: 1 !important; background-color: transparent !important; }
 
 /* Sprite tools swapped for Font Awesome 4.7 glyphs (Proxmox ships FA 4.7) */
 .x-tool-img.x-tool-collapse-right {
