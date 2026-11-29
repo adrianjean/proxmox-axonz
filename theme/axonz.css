@@ -9,7 +9,8 @@
 :root {
   --ax-bg:        #f8fafc;  /* slate-50  app background */
   --ax-surface:   #ffffff;  /* panels, grids */
-  --ax-header-bg: #f1f5f9;  /* slate-100 top bar */
+  --ax-header-bg: #f1f5f9;  /* slate-100 top bar + resource tree */
+  --ax-nav-bg:    #e8edf3;  /* section nav, one step darker */
   --ax-subtle:    #f1f5f9;  /* slate-100 hover, headers */
   --ax-border:    #e2e8f0;  /* slate-200 */
   --ax-border-2:  #cbd5e1;  /* slate-300 inputs, buttons */
@@ -30,7 +31,7 @@
 
 /* Dark: when Proxmox Dark is picked (fixed), or Auto + OS in dark mode */
 :root:has(link[href*="theme-proxmox-dark"]:not([media])) {
-  --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617;
+  --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617; --ax-nav-bg: #0b1222;
   --ax-border: #1e293b; --ax-border-2: #334155;
   --ax-text: #e2e8f0; --ax-text-2: #94a3b8; --ax-muted: #64748b;
   --ax-accent: #6366f1; --ax-accent-h: #818cf8;
@@ -38,7 +39,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:has(link[href*="theme-proxmox-dark"][media]) {
-    --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617;
+    --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617; --ax-nav-bg: #0b1222;
     --ax-border: #1e293b; --ax-border-2: #334155;
     --ax-text: #e2e8f0; --ax-text-2: #94a3b8; --ax-muted: #64748b;
     --ax-accent: #6366f1; --ax-accent-h: #818cf8;
@@ -258,3 +259,37 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 .x-window .x-toolbar-footer .x-btn:last-child:not(.x-btn-disabled) { background: var(--ax-accent) !important; border-color: var(--ax-accent) !important; }
 .x-window .x-toolbar-footer .x-btn:last-child:not(.x-btn-disabled) .x-btn-inner { color: #fff !important; }
 .x-window .x-toolbar-footer .x-btn:last-child.x-btn-over { background: var(--ax-accent-h) !important; }
+
+/* ---------- Sidebars: hierarchy by shade ----------
+   Level 1 = resource tree (same grey as header), level 2 = section nav (one step darker). */
+body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]),
+body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-container-default,
+[id^="pveResourceTree"] .x-panel-body,
+[id^="pveResourceTree"] .x-tree-view {
+  background: var(--ax-header-bg) !important;
+  border: 0 !important;
+}
+.x-splitter { background: var(--ax-header-bg) !important; }
+
+/* Tree rows: 6px inset + rounded highlight. The transparent side borders show the
+   sidebar grey; the cell background is clipped inside them. */
+[id^="pveResourceTree"] .x-grid-item { border-collapse: separate !important; }
+[id^="pveResourceTree"] .x-tree-view .x-grid-item .x-grid-cell {  /* specific enough to beat the earlier background shorthand */
+  border-left: 6px solid transparent !important;
+  border-right: 6px solid transparent !important;
+  background-clip: padding-box !important;
+  border-radius: calc(var(--ax-radius) + 6px);
+  background-color: transparent;
+}
+[id^="pveResourceTree"] .x-grid-item:hover .x-grid-cell { background-color: rgba(255, 255, 255, .7) !important; }
+[id^="pveResourceTree"] .x-grid-item-selected .x-grid-cell,
+[id^="pveResourceTree"] .x-grid-item-focused .x-grid-cell { background-color: var(--ax-surface) !important; }
+
+/* Section nav: level 2, slightly darker */
+/* --ax-nav-bg is set with the other tokens */
+.pve-toolbar-bg, .pve-toolbar-bg > .x-scroller, .x-treelist-pve-nav {
+  background: var(--ax-nav-bg) !important;
+  border: 0 !important;
+}
+.x-treelist-pve-nav .x-treelist-row-over { background: rgba(255, 255, 255, .6) !important; }
+.x-treelist-pve-nav .x-treelist-item-selected > .x-treelist-row { background: var(--ax-surface) !important; box-shadow: var(--ax-shadow-sm); }
