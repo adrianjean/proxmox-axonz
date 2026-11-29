@@ -529,13 +529,14 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .ax-soft :is(.x-btn-default-small, .x-btn-default-toolbar-small) {
   border-radius: 999px !important;
   border-color: rgba(15, 23, 42, .14) !important; /* subtle edge, so white pills hold up on light backgrounds */
+  box-shadow: 0 1px 1px rgba(15, 23, 42, .08) !important;
 }
 .ax-soft :is(.x-btn-default-small, .x-btn-default-toolbar-small).x-btn-over { border-color: rgba(15, 23, 42, .22) !important; }
 .ax-soft :is(.x-btn.proxmox-button-primary, .x-btn.x-btn-default-small[id^="pve-createvm"],
   body.x-body > .x-plain.x-border-item .x-btn-default-small:not(.x-btn-default-toolbar-small):not(:last-child),
   .x-window .x-toolbar-footer .x-btn:last-child:not(.x-btn-disabled)) {
   background: linear-gradient(180deg, color-mix(in oklab, var(--ax-accent), white 14%), var(--ax-accent) 60%, color-mix(in oklab, var(--ax-accent), black 6%)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 4px 12px -2px color-mix(in srgb, var(--ax-accent) 45%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1px 1px rgba(15, 23, 42, .12) !important;
   border-color: color-mix(in oklab, var(--ax-accent), black 12%) !important;
 }
 .ax-soft .x-btn-focus { box-shadow: 0 0 0 3px var(--ax-ring) !important; }
