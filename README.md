@@ -8,6 +8,9 @@ Tested on Proxmox VE 9.3.1
 
 ![Proxmox VE with the Axonz theme](docs/screenshot.png)
 
+### Includes a Colour Access picker!
+Pick from trendy indigo, or on-brand Orange, or choose your own colour and match the charts while you are at it!
+<img width="389" height="254" alt="Screenshot 2026-11-29 at 2 20 50 PM" src="https://github.com/user-attachments/assets/9924e890-4083-4db2-b3ed-7617e775ab9d" />
 
 
 ## Install
