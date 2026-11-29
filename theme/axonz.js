@@ -64,6 +64,12 @@
 
   const saved = () => [load(KEY), load(CHARTS_KEY) === 'fixed'];
   applyAccent(...saved());
+
+  // ---------- Style: Classic / Soft (v2 alpha, per browser) ----------
+  // Soft = html.ax-soft; everything it changes is radius, shadow, gradient, background (axonz.css).
+  const STYLE_KEY = 'axonz-style';
+  function applyStyle(soft) { root.classList.toggle('ax-soft', !!soft); }
+  applyStyle(load(STYLE_KEY) === 'soft');
   document.addEventListener('DOMContentLoaded', updateSpriteFilter);
 
   if (typeof Ext === 'undefined') return;
@@ -166,6 +172,12 @@
           iconCls: 'fa fa-fw fa-tint',
           text: 'Accent Colour',
           handler: () => Ext.create('Axonz.AccentWindow').show(),
+        });
+        menu.insert(theme < 0 ? menu.items.length : theme + 2, {
+          xtype: 'menucheckitem',
+          text: 'Soft Style (alpha)',
+          checked: load(STYLE_KEY) === 'soft',
+          checkHandler: (item, on) => { save(STYLE_KEY, on ? 'soft' : null); applyStyle(on); },
         });
       },
     });
