@@ -485,7 +485,7 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 24px !important; }
 
 /* =====================================================================
-   v2 alpha — Soft style (user menu → Soft Style, sets html.ax-soft)
+   v2 alpha — Rounded Tiles (user menu → Rounded Tiles; internally "soft": html.ax-soft)
    Only radius, shadow, gradient and background: no sizes, so ExtJS layout is unchanged.
    ===================================================================== */
 :root.ax-soft {
