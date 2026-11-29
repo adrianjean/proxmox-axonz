@@ -9,6 +9,7 @@
 :root {
   --ax-bg:        #f8fafc;  /* slate-50  app background */
   --ax-surface:   #ffffff;  /* panels, grids */
+  --ax-header-bg: #f1f5f9;  /* slate-100 top bar */
   --ax-subtle:    #f1f5f9;  /* slate-100 hover, headers */
   --ax-border:    #e2e8f0;  /* slate-200 */
   --ax-border-2:  #cbd5e1;  /* slate-300 inputs, buttons */
@@ -29,7 +30,7 @@
 
 /* Dark: when Proxmox Dark is picked (fixed), or Auto + OS in dark mode */
 :root:has(link[href*="theme-proxmox-dark"]:not([media])) {
-  --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b;
+  --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617;
   --ax-border: #1e293b; --ax-border-2: #334155;
   --ax-text: #e2e8f0; --ax-text-2: #94a3b8; --ax-muted: #64748b;
   --ax-accent: #6366f1; --ax-accent-h: #818cf8;
@@ -37,7 +38,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:has(link[href*="theme-proxmox-dark"][media]) {
-    --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b;
+    --ax-bg: #020617; --ax-surface: #0f172a; --ax-subtle: #1e293b; --ax-header-bg: #020617;
     --ax-border: #1e293b; --ax-border-2: #334155;
     --ax-text: #e2e8f0; --ax-text-2: #94a3b8; --ax-muted: #64748b;
     --ax-accent: #6366f1; --ax-accent-h: #818cf8;
@@ -61,8 +62,9 @@
 /* ---------- Top bar ---------- */
 body.x-body > .x-plain.x-border-item,
 body.x-body > .x-plain.x-border-item .x-plain-body-default {
-  background: var(--ax-surface) !important;
+  background: var(--ax-header-bg) !important;
 }
+body.x-body > .x-plain.x-border-item > .x-plain-bodyWrap > .x-plain-body { padding: 20px 0 !important; }
 body.x-body > .x-plain.x-border-item { box-shadow: inset 0 -1px 0 var(--ax-border); }
 #versioninfo, #versioninfo * { color: var(--ax-muted) !important; }
 
