@@ -175,16 +175,28 @@ body.x-body > .x-plain.x-border-item .x-btn-default-small:not(.x-btn-default-too
 }
 .x-form-item-label-default { color: var(--ax-text-2) !important; }
 
-/* Same padding as buttons (5px 8px) → field height 17 + 10 = 27px, wrapper 29px like a button */
+/* Same padding as buttons (5px 8px). Button = 18 line + 10 pad + 2 border = 30px;
+   field = 28px + 2px wrapper border = 30px */
 .x-form-text-default:not(textarea) {
   padding: 5px 8px !important;
-  height: 27px !important;
-  min-height: 27px !important;
+  line-height: 18px !important;
+  height: 28px !important;
+  min-height: 28px !important;
 }
-textarea.x-form-text-default { padding: 5px 8px !important; }
-.x-form-trigger-default { height: 27px !important; background-position: center !important; }
-.x-form-spinner-default { height: 13.5px !important; }
+textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !important; }
+.x-form-trigger-default { height: 28px !important; background-position: center !important; }
+.x-form-spinner-default { height: 14px !important; }
 .x-form-item-label-default.x-form-item-label-left { padding-top: 6px !important; } /* keep labels level */
+
+/* ---------- Line height: every Crisp value + 2px ---------- */
+.x-body, .x-panel-header-text, .x-form-item-label-default, .x-form-display-field { line-height: 19px !important; } /* 17 */
+.x-grid-cell-inner, .x-column-header-text-inner, .x-tree-node-text { line-height: 17px !important; }           /* 15 */
+.x-btn-inner-default-small, .x-btn-inner-default-toolbar-small,
+.x-tab-inner-default, .x-toolbar-text { line-height: 18px !important; }                                       /* 16 */
+.x-title-text-default { line-height: 18px !important; }                                                        /* 16 */
+.x-treelist-pve-nav .x-treelist-item-text, .x-treelist-pve-nav .x-treelist-item-icon,
+.x-treelist-pve-nav .x-treelist-item-expander { line-height: 26px !important; }                                /* 24 */
+.x-treelist-pve-nav .x-treelist-row { min-height: 26px; }
 
 /* ---------- Charts ----------
    Series colours are read by axonz.js; axis/grid/background by Proxmox itself (--pwt-*). */
