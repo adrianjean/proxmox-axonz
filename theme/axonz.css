@@ -524,6 +524,8 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-header-default { border-radius: var(--ax-radius-card) var(--ax-radius-card) 0 0; }
 .ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-bodyWrap > .x-panel-body-default { border-radius: 0 0 var(--ax-radius-card) var(--ax-radius-card); overflow: hidden; }
 .ax-soft .x-panel-default:has(> .x-panel-header-default) > :is(.x-panel-header-default, .x-panel-bodyWrap > .x-panel-body-default) { border-color: transparent !important; }
+/* …except the 1px line under the tile header */
+.ax-soft .x-panel-default:has(> .x-panel-header-default) > .x-panel-header-default.x-docked-top { border-bottom-color: var(--ax-border) !important; }
 
 /* Buttons: pills. Secondary = white + hairline ring; primary = glossy accent gradient */
 .ax-soft :is(.x-btn-default-small, .x-btn-default-toolbar-small) {
