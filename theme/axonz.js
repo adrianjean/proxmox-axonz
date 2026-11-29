@@ -65,7 +65,7 @@
   const saved = () => [load(KEY), load(CHARTS_KEY) === 'fixed'];
   applyAccent(...saved());
 
-  // ---------- Style: Classic / Rounded Tiles (v2 alpha, per browser; internally "soft") ----------
+  // ---------- Style: Classic / Rounded Tiles (beta, per browser; internally "soft") ----------
   // Soft = html.ax-soft; everything it changes is radius, shadow, gradient, background (axonz.css).
   const STYLE_KEY = 'axonz-style';
   function applyStyle(soft) {
@@ -193,7 +193,7 @@
         });
         menu.insert(theme < 0 ? menu.items.length : theme + 2, {
           xtype: 'menucheckitem',
-          text: 'Rounded Tiles (alpha)',
+          text: 'Rounded Tiles (beta)',
           checked: load(STYLE_KEY) === 'soft',
           checkHandler: (item, on) => { save(STYLE_KEY, on ? 'soft' : null); applyStyle(on); },
         });
