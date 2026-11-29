@@ -499,6 +499,13 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
   --ax-tile-gap: 10px; /* padding around each Summary tile = half the gap between cards */
 }
 
+/* Sub-header: no background, it sits on the page. The rounded corner moves to the
+   section nav, which with the content pane forms one panel below it. */
+.ax-soft .ax-config > .x-panel-bodyWrap { background: transparent; border-radius: 0; }
+.ax-soft .ax-config > .x-panel-bodyWrap > .x-toolbar-docked-top { background: transparent !important; border-radius: 0; }
+.ax-soft .ax-config > .x-panel-bodyWrap > .pve-toolbar-bg { border-top-left-radius: var(--ax-radius-pane); overflow: hidden; }
+.ax-soft .ax-config > .x-panel-bodyWrap > .x-panel-body { border-top-left-radius: 0; }
+
 /* Content pane behind the Summary tiles: slate-50, so white cards stand out.
    Wrappers that hold tiles go transparent (forms and grids keep their white). */
 .ax-soft .ax-config > .x-panel-bodyWrap > .x-panel-body { background: var(--ax-bg) !important; }
