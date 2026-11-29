@@ -343,7 +343,7 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 .x-tool-tool-el { opacity: 1 !important; background-color: transparent !important; }
 
 /* Sprite tools swapped for Font Awesome 4.7 glyphs (Proxmox ships FA 4.7) */
-.x-tool-img:is(.x-tool-minus,
+.x-tool-img:is(.x-tool-minus, .x-tool-close,
   .x-tool-right, .x-tool-collapse-right, .x-tool-expand-right, .x-tool-next,
   .x-tool-left, .x-tool-expand-left, .x-tool-collapse-left, .x-tool-prev,
   .x-tool-up, .x-tool-expand-top, .x-tool-collapse-top, .x-tool-toggle,
@@ -357,6 +357,7 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 :is(.x-tool-down, .x-tool-expand-bottom, .x-tool-collapse-bottom)::before              { content: "\f078"; } /* chevron-down */
 :is(.x-panel-collapsed, .x-fieldset-collapsed) .x-tool-toggle::before                  { content: "\f078"; }
 .x-tool-minus::before          { content: "\f056"; } /* minus-circle */
+.x-tool-close::before          { content: "\f057"; } /* times-circle */
 
 /* Grey control arrows: Font Awesome angle-* instead of Crisp sprites */
 .x-form-arrow-trigger-default, .x-form-spinner-default,
