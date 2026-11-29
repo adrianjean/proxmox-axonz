@@ -6,7 +6,16 @@ It's one CSS file plus a small JS file, loaded on top of Proxmox's own theme. No
 
 Tested on Proxmox VE 9.3.1
 
-![Proxmox VE with the Axonz theme](docs/screenshot.png)
+<table>
+  <tr>
+    <td><img src="docs/screenshot-before.png" alt="Proxmox VE with the stock theme"></td>
+    <td><img src="docs/screenshot.png" alt="Proxmox VE with the Axonz theme"></td>
+  </tr>
+  <tr>
+    <td align="center">Stock Theme</td>
+    <td align="center">Axonz Theme</td>
+  </tr>
+</table>
 
 ### Includes a Colour Access picker!
 Pick from trendy indigo, or on-brand Orange, or choose your own colour and match the charts while you are at it!
