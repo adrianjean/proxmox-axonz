@@ -293,3 +293,11 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 }
 .x-treelist-pve-nav .x-treelist-row-over { background: rgba(255, 255, 255, .6) !important; }
 .x-treelist-pve-nav .x-treelist-item-selected > .x-treelist-row { background: var(--ax-surface) !important; box-shadow: var(--ax-shadow-sm); }
+.x-treelist-pve-nav { padding-top: 10px !important; }
+
+/* Sub-header ("Node 'pve1'", "Datacenter", VM name + its action buttons): same shade as the section nav */
+.x-toolbar-default.x-docked-top:has(.x-panel-header-text-default) {
+  background: var(--ax-nav-bg) !important;
+  border: 0 !important;
+}
+.x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 600; }
