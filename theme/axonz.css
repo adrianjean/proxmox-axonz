@@ -299,5 +299,6 @@ body.x-body > .x-container.x-border-item:has([id^="pveResourceTree"]) .x-contain
 .x-toolbar-default.x-docked-top:has(.x-panel-header-text-default) {
   background: var(--ax-nav-bg) !important;
   border: 0 !important;
+  padding-bottom: 10px !important;
 }
 .x-panel-header-text-default { color: var(--ax-text) !important; font-weight: 600; }
