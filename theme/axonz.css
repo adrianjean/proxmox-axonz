@@ -283,6 +283,19 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 .x-progress-default { background: var(--ax-subtle) !important; border: 0 !important; border-radius: var(--ax-radius); overflow: hidden; }
 .x-progress-default .x-progress-bar-default { background: var(--ax-accent) !important; background-image: none !important; }
 
+/* ---------- Blue icons → accent ----------
+   Crisp's panel tools, checkbox, radio and tab-close are blue PNG sprites (#17c):
+   colour rules can't reach them, so shift their hue (greys stay grey). */
+.x-tool-img, .x-form-checkbox, .x-form-radio, .x-tab-close-btn {
+  filter: hue-rotate(35deg) brightness(.85) saturate(1.2);
+}
+/* Glyph tools (notes edit, info …) are Font Awesome, coloured Crisp #157fcc */
+.x-tool-tool-el:not(.x-tool-img) { color: var(--ax-accent) !important; }
+/* Proxmox's own #3892d4 */
+.info-blue, .pve-ceph-status-busy,
+.x-tree-icon-custom.ha-maintenance:after, .x-grid-icon-custom.ha-maintenance:after { color: var(--ax-accent) !important; }
+.x-menu-header { background-color: var(--ax-accent) !important; }
+
 /* Dialog footer: slate-50 bar, last button (Next / OK / Create) = primary */
 .x-window .x-toolbar-footer { background: var(--ax-bg) !important; box-shadow: inset 0 1px 0 var(--ax-border); }
 .x-window .x-toolbar-footer .x-btn:last-child:not(.x-btn-disabled) { background: var(--ax-accent) !important; border-color: var(--ax-accent) !important; }
