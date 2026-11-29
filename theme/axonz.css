@@ -164,13 +164,45 @@ body.x-body > .x-plain.x-border-item .x-btn-default-small:not(.x-btn-default-too
   background: var(--ax-surface);
   box-shadow: var(--ax-shadow-sm);
 }
-.x-form-text-default, .x-form-trigger-default { background: var(--ax-surface) !important; color: var(--ax-text) !important; }
+/* background-color only: the trigger arrows/spinners are background-images */
+.x-form-text-default, .x-form-trigger-default { background-color: var(--ax-surface) !important; color: var(--ax-text) !important; }
 .x-form-trigger-default { border-color: transparent !important; color: var(--ax-muted) !important; }
 .x-form-trigger-wrap-focus.x-form-trigger-wrap-default {
   border-color: var(--ax-accent) !important;
   box-shadow: 0 0 0 3px var(--ax-ring);
 }
 .x-form-item-label-default { color: var(--ax-text-2) !important; }
+
+/* Same padding as buttons (5px 8px) → field height 17 + 10 = 27px, wrapper 29px like a button */
+.x-form-text-default:not(textarea) {
+  padding: 5px 8px !important;
+  height: 27px !important;
+  min-height: 27px !important;
+}
+textarea.x-form-text-default { padding: 5px 8px !important; }
+.x-form-trigger-default { height: 27px !important; background-position: center !important; }
+.x-form-spinner-default { height: 13.5px !important; }
+.x-form-item-label-default.x-form-item-label-left { padding-top: 6px !important; } /* keep labels level */
+
+/* ---------- Charts ----------
+   Series colours are read by axonz.js; axis/grid/background by Proxmox itself (--pwt-*). */
+:root {
+  --ax-chart-1: #6366f1;  /* indigo-500  e.g. CPU usage, RAM total */
+  --ax-chart-2: #14b8a6;  /* teal-500    e.g. IO delay, RAM used */
+  --ax-chart-3: #f59e0b;  /* amber-500 */
+  --ax-chart-4: #ec4899;  /* pink-500 */
+  --ax-chart-5: #0ea5e9;  /* sky-500 */
+  --pwt-panel-background: var(--ax-surface);
+  --pwt-text-color: var(--ax-muted);
+  --pwt-chart-primary: var(--ax-border-2);
+  --pwt-chart-grid-stroke: var(--ax-subtle);
+  --pwt-gauge-default: var(--ax-chart-1);
+  --pwt-gauge-back: var(--ax-subtle);
+  --pwt-gauge-warn: #f59e0b;
+  --pwt-gauge-crit: #ef4444;
+}
+.x-legend-container, .x-legend-horizontal .x-legend-item { background: var(--ax-surface) !important; color: var(--ax-text-2) !important; }
+.x-legend-container { border-color: var(--ax-border) !important; border-radius: var(--ax-radius); }
 
 /* ---------- Tabs ---------- */
 .x-tab-bar-default { background: var(--ax-surface) !important; border-color: var(--ax-border) !important; }

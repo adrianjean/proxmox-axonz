@@ -10,7 +10,7 @@ if [ "${2:-}" = remove ]; then
 fi
 
 ssh "root@$HOST" mkdir -p /usr/local/share/axonz-theme
-scp -q theme/axonz.css "root@$HOST:/usr/local/share/axonz-theme/axonz.css"
+scp -q theme/axonz.css theme/axonz.js "root@$HOST:/usr/local/share/axonz-theme/"
 scp -q node/axonz-theme "root@$HOST:/usr/local/sbin/axonz-theme"
 ssh "root@$HOST" 'chmod 755 /usr/local/sbin/axonz-theme && /usr/local/sbin/axonz-theme install'
 echo "deployed to https://$HOST:8006 — hard refresh (⌘⇧R)"

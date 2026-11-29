@@ -7,6 +7,8 @@ set -euo pipefail
 
 SRC=/usr/local/share/axonz-theme/axonz.css
 DST=/usr/share/pve-manager/css/axonz.css          # served as /pve2/css/axonz.css
+SRC_JS=/usr/local/share/axonz-theme/axonz.js
+DST_JS=/usr/share/pve-manager/js/axonz.js         # served as /pve2/js/axonz.js
 TPL=/usr/share/pve-manager/index.html.tpl
 HOOK=/etc/apt/apt.conf.d/99axonz-theme
 MARK='<!-- axonz-theme -->'
@@ -16,10 +18,12 @@ strip() { sed -i "\#${MARK}#d" "$TPL"; }
 inject() {
   [ -f "$SRC" ] || { echo "missing $SRC" >&2; exit 1; }
   install -m 644 "$SRC" "$DST"     # upgrades may not remove it, but re-copy anyway
+  install -m 644 "$SRC_JS" "$DST_JS"
   strip
-  local v; v=$(stat -c %Y "$DST")
-  # load last in <head>, after Proxmox's own theme, so our rules win
+  local v; v=$(cat "$DST" "$DST_JS" | md5sum | cut -c1-8)
+  # load last in <head>, after Proxmox's own theme + scripts, so our rules win
   sed -i "\#</head>#i\\    <link rel=\"stylesheet\" type=\"text/css\" href=\"/pve2/css/axonz.css?v=${v}\" /> ${MARK}" "$TPL"
+  sed -i "\#</head>#i\\    <script type=\"text/javascript\" src=\"/pve2/js/axonz.js?v=${v}\"></script> ${MARK}" "$TPL"
   grep -q "$MARK" "$TPL" || { echo "inject failed" >&2; exit 1; }
 }
 
@@ -30,7 +34,7 @@ case "${1:-}" in
     ;;
   inject) inject ;;
   remove)
-    strip; rm -f "$DST" "$HOOK"
+    strip; rm -f "$DST" "$DST_JS" "$HOOK"
     ;;
   *) echo "usage: $0 install|inject|remove" >&2; exit 2 ;;
 esac
