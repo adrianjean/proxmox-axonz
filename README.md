@@ -43,8 +43,9 @@ Proxmox updates overwrite the page template; an apt hook puts the theme back aft
 
 ## Customise
 
-- Colours, radius, fonts and sizes are CSS variables at the top of `theme/axonz.css`.
-- Chart line colours are `--ax-chart-1` … `--ax-chart-5`.
+- Accent colour: user menu (top right) → **Accent Colour**. Pick a preset or any colour; saved per browser. Untick *Charts follow accent* for the fixed chart palette.
+- Colours, radius, fonts and sizes are CSS variables at the top of `theme/axonz.css`. `--ax-accent` there is the default accent.
+- Chart line colours are `--ax-chart-1` … `--ax-chart-5` (the first follows the accent unless unticked).
 - After editing, run `./install.sh` (or `./deploy.sh <host>`) again.
 - Safe to change: colour, border, radius, shadow, font. Padding, font size and line height can break the layout, because ExtJS measures it in JavaScript.
 
