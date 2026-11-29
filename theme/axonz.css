@@ -342,14 +342,79 @@ textarea.x-form-text-default { padding: 5px 8px !important; line-height: 19px !i
 .x-tool-tool-el { opacity: 1 !important; background-color: transparent !important; }
 
 /* Sprite tools swapped for Font Awesome 4.7 glyphs (Proxmox ships FA 4.7) */
-.x-tool-img:is(.x-tool-collapse-right, .x-tool-expand-left, .x-tool-expand-top, .x-tool-minus) {
+.x-tool-img:is(.x-tool-minus,
+  .x-tool-right, .x-tool-collapse-right, .x-tool-expand-right, .x-tool-next,
+  .x-tool-left, .x-tool-expand-left, .x-tool-collapse-left, .x-tool-prev,
+  .x-tool-up, .x-tool-expand-top, .x-tool-collapse-top, .x-tool-toggle,
+  .x-tool-down, .x-tool-expand-bottom, .x-tool-collapse-bottom) {
   background-image: none !important; filter: none;
   font: 14px/16px FontAwesome; text-align: center; color: var(--ax-accent);
 }
-.x-tool-collapse-right::before { content: "\f054"; } /* chevron-right */
-.x-tool-expand-left::before    { content: "\f053"; } /* chevron-left */
-.x-tool-expand-top::before     { content: "\f077"; } /* chevron-up */
+:is(.x-tool-right, .x-tool-collapse-right, .x-tool-expand-right, .x-tool-next)::before { content: "\f054"; } /* chevron-right */
+:is(.x-tool-left, .x-tool-expand-left, .x-tool-collapse-left, .x-tool-prev)::before    { content: "\f053"; } /* chevron-left */
+:is(.x-tool-up, .x-tool-expand-top, .x-tool-collapse-top, .x-tool-toggle)::before      { content: "\f077"; } /* chevron-up */
+:is(.x-tool-down, .x-tool-expand-bottom, .x-tool-collapse-bottom)::before              { content: "\f078"; } /* chevron-down */
+:is(.x-panel-collapsed, .x-fieldset-collapsed) .x-tool-toggle::before                  { content: "\f078"; }
 .x-tool-minus::before          { content: "\f056"; } /* minus-circle */
+
+/* Grey control arrows: Font Awesome angle-* instead of Crisp sprites */
+.x-form-arrow-trigger-default, .x-form-spinner-default,
+.x-tree-arrows .x-tree-expander, .x-column-header-trigger,
+.x-menu-item-arrow-default, .x-box-scroller, .x-grid-row-expander,
+.x-datepicker-prev, .x-datepicker-next, .x-monthpicker-yearnav-prev, .x-monthpicker-yearnav-next,
+.x-btn-icon-el:is(.x-tbar-page-first, .x-tbar-page-prev, .x-tbar-page-next, .x-tbar-page-last),
+.x-btn-arrow:after, .x-btn-split:after {
+  background-image: none !important;
+}
+/* :where() = zero specificity, so the per-icon line-heights below win */
+:where(.x-form-arrow-trigger-default, .x-form-spinner-default, .x-tree-arrows .x-tree-expander,
+  .x-column-header-trigger, .x-menu-item-arrow-default, .x-box-scroller, .x-grid-row-expander,
+  .x-datepicker-prev, .x-datepicker-next, .x-monthpicker-yearnav-prev, .x-monthpicker-yearnav-next,
+  .x-tbar-page-first, .x-tbar-page-prev, .x-tbar-page-next, .x-tbar-page-last)::before,
+:where(.x-column-header-sort-ASC, .x-column-header-sort-DESC) .x-column-header-text-inner::after,
+:where(.x-grid-group-hd-collapsible) .x-grid-group-title::before {
+  display: block; font: 14px/1 FontAwesome; text-align: center; color: var(--ax-muted);
+}
+.x-form-arrow-trigger-default::before  { content: "\f107"; line-height: 28px; }
+.x-form-trigger-wrap-focus .x-form-arrow-trigger-default::before,
+.x-form-arrow-trigger-default.x-form-trigger-over::before { color: var(--ax-text); }
+.x-form-spinner-up-default::before     { content: "\f106"; line-height: 14px; font-size: 12px; }
+.x-form-spinner-down-default::before   { content: "\f107"; line-height: 14px; font-size: 12px; }
+.x-tree-arrows .x-tree-expander::before { content: "\f105"; line-height: 24px; }
+.x-tree-arrows .x-grid-tree-node-expanded .x-tree-expander::before { content: "\f107"; }
+.x-column-header-trigger::before { content: "\f107"; position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); }
+.x-menu-item-arrow-default::before     { content: "\f105"; line-height: 9px; }
+.x-box-scroller::before                { line-height: 16px; }
+.x-box-scroller-left::before   { content: "\f104"; }
+.x-box-scroller-right::before  { content: "\f105"; }
+.x-box-scroller-top::before    { content: "\f106"; }
+.x-box-scroller-bottom::before { content: "\f107"; }
+.x-grid-row-expander::before   { content: "\f107"; line-height: 11px; }
+.x-grid-row-collapsed .x-grid-row-expander::before { content: "\f105"; }
+:is(.x-datepicker-prev, .x-monthpicker-yearnav-prev)::before { content: "\f104"; line-height: 13px; }
+:is(.x-datepicker-next, .x-monthpicker-yearnav-next)::before { content: "\f105"; line-height: 13px; }
+.x-tbar-page-first::before { content: "\f100"; line-height: 16px; }
+.x-tbar-page-prev::before  { content: "\f104"; line-height: 16px; }
+.x-tbar-page-next::before  { content: "\f105"; line-height: 16px; }
+.x-tbar-page-last::before  { content: "\f101"; line-height: 16px; }
+/* Sort arrow: absolute, so ExtJS's measured header width is unchanged */
+:is(.x-column-header-sort-ASC, .x-column-header-sort-DESC) .x-column-header-text-inner { background-image: none !important; position: relative; }
+:is(.x-column-header-sort-ASC, .x-column-header-sort-DESC) .x-column-header-text-inner::after {
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 12px;
+}
+.x-column-header-sort-ASC .x-column-header-text-inner::after  { content: "\f0d8"; } /* caret-up */
+.x-column-header-sort-DESC .x-column-header-text-inner::after { content: "\f0d7"; } /* caret-down */
+.x-grid-group-hd-collapsible .x-grid-group-title { background-image: none !important; position: relative; }
+.x-grid-group-hd-collapsible .x-grid-group-title::before { content: "\f107"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 12px; }
+.x-grid-group-hd-collapsed .x-grid-group-title::before { content: "\f105"; }
+/* Menu-button / split-button arrows (Crisp pads the :after to its full width) */
+.x-btn-arrow-right:after, .x-btn-split-right:after {
+  content: "\f107"; padding-right: 0 !important;
+  font: 14px/1 FontAwesome; color: var(--ax-muted);
+}
+.x-btn-arrow-bottom:after, .x-btn-split-bottom:after { content: "\f107"; font: 14px/14px FontAwesome; color: var(--ax-muted); }
+.x-btn-split-right:after { box-shadow: inset 1px 0 var(--ax-border); margin-left: 4px; }
+.x-window .x-toolbar-footer .x-btn:last-child:not(.x-btn-disabled) :is(.x-btn-arrow-right, .x-btn-split-right):after { color: #fff; }
 /* Disabled tools (chart zoom-reset until you zoom): ExtJS masks them; muted colour instead */
 .x-tool .x-mask { display: none !important; }
 .x-tool-disabled .x-tool-tool-el { color: var(--ax-border-2) !important; }
