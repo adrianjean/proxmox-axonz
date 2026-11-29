@@ -98,6 +98,12 @@ body.x-body > .x-plain.x-border-item, body.x-body > .x-plain.x-border-item .x-pl
   font-size: 12px !important;
   letter-spacing: -0.2px;
 }
+/* …but not in tile titles (e.g. the OS name "Debian" next to the uptime) */
+.x-panel-header-title-default .right-aligned {
+  font-family: var(--ax-font) !important;
+  font-size: inherit !important;
+  letter-spacing: normal;
+}
 .x-panel-header-title-default,.x-panel-header-title-default > .x-title-text {
   color: var(--ax-text) !important; font-weight: 600 !important;
 }
